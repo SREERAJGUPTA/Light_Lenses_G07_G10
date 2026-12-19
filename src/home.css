@@ -1,0 +1,102 @@
+header nav,header button,.depth,.actions button,.instrument,.live,.invitation,.expand,.eyeline{display:flex;align-items:center;gap:10px}
+header nav{gap:clamp(6px,1.6vw,32px)}
+header .brand{margin-right:clamp(26px,4vw,80px)}
+header nav button,header .depth,header .present{color:#233942;font-size:14px}
+.depth{position:relative;gap:0;margin-right:12px}
+.depth select{appearance:none;padding:10px 26px 10px 30px}
+.depth svg{position:absolute;left:4px;pointer-events:none;color:var(--petrol)}
+.depth svg:last-child{left:auto;right:2px;width:16px}
+header .present{border:1px solid #075c6544;color:var(--petrol);padding-inline:18px}
+.landing{padding:0}
+.fallback>div{position:absolute;inset:10% 3% 10% 43%;touch-action:none}
+@media(max-width:819px){.fallback>div{inset:0}.room.fallback:before{display:none}}
+@media(max-width:680px){
+ header:has([data-go=lab12]) .brand{font-size:0;gap:0}
+ .intro .fill{display:none}
+ .intro{gap:5px}
+ .views button{flex:1;padding-inline:5px;min-height:48px}
+ .views{gap:0}
+ #drawing{min-height:340px}
+ select,input,button{min-height:42px}
+ .part input[type=number]{max-width:105px}
+ .gallery-stage+p{font-size:13px}
+}
+@media(max-width:1100px) and (min-width:951px){header .brand{font-size:18px}header nav{gap:0}header{gap:4px}}
+
+.paper .gallery-stage{min-height:300px}
+.caption{margin:14px 22px}
+@media(prefers-reduced-motion:no-preference){
+ .landing .room[data-loaded] canvas{animation:approach .55s ease-out}
+ .paper #drawing{animation:reveal .18s ease-out}
+ @keyframes approach{from{opacity:.5}to{opacity:1}}
+ @keyframes reveal{from{opacity:.3}to{opacity:1}}
+}
+[hidden]{display:none!important}
+.views{margin-bottom:14px}
+.paper .room{position:relative;min-height:420px;flex:1}
+.paper .room canvas{position:absolute;inset:0}
+.split .room,.split #drawing{min-height:275px}
+.has-stage:not(.split) #readout{margin-top:auto}
+.workspace:has(.has-stage) aside{max-height:max(580px,calc(100svh - 248px));overflow:auto}
+@media(max-width:950px){.workspace:has(.has-stage) aside{max-height:none}.paper .room{min-height:350px}}
+.hero{height:calc(100svh - 182px);min-height:520px;position:relative;overflow:hidden;isolation:isolate}
+.room{background:#eee8df url('/atelier.webp') center/cover;position:absolute;inset:0;overflow:hidden}
+.room canvas{width:100%;height:100%;display:block;touch-action:none}
+.hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fcfaf6ed 0%,#fcfaf6be 22%,#fcfaf600 51%);z-index:1}
+.copy{z-index:2;position:absolute;left:6.25vw;top:46%;transform:translateY(-50%);pointer-events:none}
+.eyeline,.live{font-size:11px;font-weight:640;text-transform:uppercase;letter-spacing:.18em;color:var(--petrol)}
+.eyeline i{width:50px;height:1px;background:#ad8551;position:relative}
+.eyeline i:after{content:'';position:absolute;top:-2px;right:0;width:5px;height:5px;background:#ad8551;transform:rotate(45deg)}
+.copy h1{font-size:clamp(68px,min(6.7vw,12vh),136px);letter-spacing:.055em;font-weight:420;line-height:1;margin:34px 0 0 -.045em;color:#112f39}
+.subtitle{font:italic 410 clamp(34px,min(3.62vw,7vh),76px)/1.12 var(--serif);letter-spacing:-.035em;color:#075c65}
+.copy p{font-size:clamp(16px,1.32vw,26px);color:#314550;margin:18px 0 34px;letter-spacing:-.015em}
+.actions{display:flex;flex-direction:column;align-items:start;gap:12px;pointer-events:auto;width:fit-content}
+.actions button,.primary{font-size:15px;gap:14px;color:var(--petrol);padding:14px 21px;justify-content:center;border-radius:6px}
+.actions button:not(.primary){padding-left:6px}
+.actions svg{width:24px;height:24px}
+.actions .primary,.primary{background:#075c65;color:white;box-shadow:0 5px 12px #0d373720;gap:25px}
+.primary:hover,.actions .primary:hover{background:#104951;color:white}
+.primary svg{transition:transform .2s}.primary:hover svg{transform:translateX(4px)}
+.invitation{position:absolute;bottom:5%;right:5%;font-size:14px;font-weight:490;color:#213c43;pointer-events:none}
+.invitation svg{color:var(--petrol);width:24px}
+.instrument{height:104px;padding:0 5vw;gap:3vw;border-top:1px solid #0001;background:#fcfcfa}
+.live{letter-spacing:.13em;padding-left:0}
+.live i{height:8px;width:8px;background:#19736a;border-radius:50%;box-shadow:0 0 0 4px #19736a18}
+#metrics{display:grid;grid-template-columns:repeat(5,1fr);flex:1}
+#metrics div{border-left:1px solid var(--line);padding-left:3vw}
+#metrics small,#metrics strong{display:block}
+#metrics small{font-size:13px;color:#54646c;margin-bottom:4px}
+#metrics strong{font-size:18px;font-weight:510;font-variant-numeric:tabular-nums}
+.expand{padding:12px;border:1px solid var(--line);color:#254449}
+.room:not([data-loaded]) .invitation{display:none}
+@media(max-width:1100px){
+ header nav{gap:2px}header .brand{margin-right:10px}header nav button{padding-inline:7px}
+ .instrument{gap:2vw;padding-inline:3vw}#metrics div{padding-left:2vw}
+ #metrics strong{font-size:16px}.copy{left:4vw}.copy p{max-width:30ch}
+}
+@media(max-width:950px){header nav button:nth-child(2),header .present span{display:none}header .present{padding:10px}.instrument{height:90px}.hero{height:calc(100svh - 155px)}}
+@media(max-width:819px){
+ .hero{height:auto;min-height:calc(100svh - 155px);display:flex;flex-direction:column;background:#fcfaf6}
+ .copy{position:relative;left:0;top:0;transform:none;order:-1;text-align:center;padding:34px 14px 0}
+ .eyeline,.live,.expand{display:none}
+ .copy h1{font-size:clamp(48px,10vw,74px);margin:0}
+ .subtitle{font-size:clamp(29px,6vw,45px)}
+ .copy p{margin:10px auto 20px;max-width:none;font-size:15px}
+ .actions{margin:auto;align-items:center;gap:0}
+ .actions button{font-size:14px;padding:12px 18px}
+ .actions button:not(.primary){padding-inline:10px}
+ .room{position:relative;flex:1;min-height:clamp(315px,43svh,500px)}
+ .room canvas{position:absolute;inset:0}
+ .room:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#fcfaf6,transparent 27%);z-index:1}
+ .hero:after{display:none}
+ .invitation{bottom:2%;right:0;width:100%;justify-content:center;font-size:12px}
+ .instrument{padding:0 12px}
+ #metrics div{text-align:center;padding:0}
+}
+@media(max-width:680px){
+ header{padding:0 12px}header .brand{font-size:16px;gap:6px;letter-spacing:.12em;margin-right:2px}
+ header nav button:nth-child(3),.depth{display:none}header nav{margin-left:auto}header .fill{display:none}
+ header nav button{font-size:13px;gap:3px}
+ #metrics{grid-template-columns:repeat(3,1fr)}#metrics div:first-child,#metrics div:last-child{display:none}#metrics div:nth-child(2){border:none}
+ #metrics small{font-size:11px}#metrics strong{font-size:15px}
+}
